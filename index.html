@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Travel Story</title>
+  <meta name="description" content="An interactive travel map and personal timeline — places I've been." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── TOP BAR ─────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="site-title">My Travel Story</span>
+      <span class="site-sub">Click a country to log your visit</span>
+    </div>
+    <div class="stats" id="stats">
+      <div class="stat">
+        <span class="stat-num" id="stat-countries">0</span>
+        <span class="stat-label">countries</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="stat-continents">0</span>
+        <span class="stat-label">continents</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="stat-pct">0%</span>
+        <span class="stat-label">of world</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAP ───────────────────────────────────────────────  -->
+  <section class="map-section">
+    <div id="map-container">
+      <!-- D3 renders the SVG here -->
+      <div class="map-loading" id="map-loading">Loading map…</div>
+    </div>
+    <p class="map-hint" id="map-hint">Click any country to add it to your story</p>
+  </section>
+
+  <!-- ── ENTRY FORM (appears when a country is clicked) ──── -->
+  <div class="form-overlay" id="form-overlay" aria-hidden="true">
+    <div class="form-card" role="dialog" aria-labelledby="form-country-name">
+      <button class="form-close" id="form-close" aria-label="Close">✕</button>
+      <h2 id="form-country-name" class="form-title"></h2>
+      <p class="form-already" id="form-already"></p>
+
+      <label class="form-label" for="input-year">Year visited</label>
+      <input class="form-input" id="input-year" type="number"
+             min="1900" max="2099" placeholder="e.g. 2023" />
+
+      <label class="form-label" for="input-note">One sentence about the trip</label>
+      <textarea class="form-textarea" id="input-note"
+                rows="2" maxlength="160"
+                placeholder="e.g. Hiked the Zugspitze in summer heat."></textarea>
+
+      <div class="form-actions">
+        <button class="btn-save" id="btn-save">Save</button>
+        <button class="btn-remove" id="btn-remove">Remove country</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TIMELINE ───────────────────────────────────────── -->
+  <section class="timeline-section" id="timeline-section">
+    <h2 class="timeline-heading">Travel Timeline</h2>
+    <p class="timeline-empty" id="timeline-empty">
+      Your story starts here — click a country on the map above.
+    </p>
+    <ol class="timeline" id="timeline" aria-label="Travel timeline"></ol>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer class="footer">
+    <p>Built by Suraj Bhatta · HTML, CSS &amp; JavaScript</p>
+  </footer>
+
+  <!-- D3 v7 and TopoJSON from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
